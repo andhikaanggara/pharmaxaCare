@@ -18,13 +18,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { VisitTreatmentRow, type VisitRow } from "../schema";
-import { PatientPopoverCard } from "./popover-patient-card";
-import { TreatmentPopoverCard } from "./popover-treatment-card";
+import { PatientPopoverCard } from "../_features/patient/popover-patient-card";
 import {
   PrescriptionHandler,
   PrescriptionPopoverCard,
-} from "./popover-prescription-card";
-import { PaymentPopoverCard } from "./popover-payment-card";
+} from "../_features/prescription/_components/popover-prescription-card";
+import { TreatmentPopoverCard } from "../_features/treatment/_components/popover-treatment-card";
+import { PaymentPopoverCard } from "../_features/payment/_components/popover-payment-card";
 
 export type VisitActionType =
   | "patient-data"

@@ -15,9 +15,9 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { deleteVisit } from "../action";
-import type { VisitRow } from "../schema";
+import type { VisitRow } from "../../../schema";
 import { parseDay } from "@/lib/periods";
+import { deleteVisit } from "../action";
 
 type DeleteVisitDialogProps = {
   visit: VisitRow | null;

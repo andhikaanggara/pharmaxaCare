@@ -1,6 +1,4 @@
 import { ReactNode, useState } from "react";
-import { groupTreatments, VisitRow } from "../schema";
-import { TreatmentGroupHandler } from "./table-visits";
 import {
   Popover,
   PopoverContent,
@@ -10,6 +8,8 @@ import { format, parseISO } from "date-fns";
 import { id as idLocale } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
 import { PencilIcon, Trash2Icon } from "lucide-react";
+import { groupTreatments, VisitRow } from "@/app/visits/schema";
+import { TreatmentGroupHandler } from "@/app/visits/_components/table-visits";
 
 const SHIFT_ORDER: Record<string, number> = { Pagi: 0, Sore: 1, Malam: 2 };
 

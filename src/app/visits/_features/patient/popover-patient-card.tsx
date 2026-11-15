@@ -1,4 +1,4 @@
-import { VisitRow } from "../schema";
+import { VisitRow } from "../../schema";
 import { format, parseISO } from "date-fns";
 import {
   Popover,

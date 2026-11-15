@@ -27,7 +27,6 @@ import {
 } from "@/components/ui/select";
 // Sesuaikan lokasi modul master ini dengan struktur foldermu
 import { TreatmentsForm } from "@/app/master-treatments/_components/treatments-form";
-import { addVisitTreatments, updateTreatmentGroup } from "../action";
 import {
   SHIFTS,
   TreatmentGroupSchema,
@@ -36,8 +35,9 @@ import {
   type StaffOption,
   type TreatmentOption,
   type VisitRow,
-} from "../schema";
+} from "../../../schema";
 import { currentShift } from "@/lib/shift";
+import { addVisitTreatments, updateTreatmentGroup } from "../action";
 
 type FollowUpTreatmentDialogProps = {
   open: boolean;

@@ -1,13 +1,5 @@
 import { useState } from "react";
 import {
-  initialPayment,
-  isRoomCare,
-  outstanding,
-  paidTotal,
-  settlements,
-  VisitRow,
-} from "../schema";
-import {
   Popover,
   PopoverContent,
   PopoverTrigger,
@@ -17,6 +9,14 @@ import { id as idLocale } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { formatRupiah } from "@/utils/utils";
+import {
+  initialPayment,
+  isRoomCare,
+  outstanding,
+  paidTotal,
+  settlements,
+  VisitRow,
+} from "@/app/visits/schema";
 
 export function PaymentPopoverCard({
   visit,

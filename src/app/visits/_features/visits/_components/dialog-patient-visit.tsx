@@ -8,7 +8,7 @@ import {
   VisitFormSchema,
   VisitFormType,
   VisitRow,
-} from "../schema";
+} from "../../../schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Field,
@@ -33,11 +33,11 @@ import {
 } from "@/components/ui/select";
 import { DatePicker } from "@/components/date-picker";
 import { SearchableSelect } from "@/components/searchable-select";
-import { createVisit, updateVisit } from "../action";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { parseDay } from "@/lib/periods";
+import { createVisit, updateVisit } from "../action";
 
 type PatientVisitDialogProps = {
   open: boolean;
@@ -100,6 +100,7 @@ export default function PatientVisitDialog({
     form.setValue("newPatientName", name);
     form.clearErrors("patientId");
   };
+
 
   const { reset } = form;
   useEffect(() => {

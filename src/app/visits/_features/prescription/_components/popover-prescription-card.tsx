@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { isRoomCare, VisitPrescriptionRow, VisitRow } from "../schema";
 import {
   Popover,
   PopoverContent,
@@ -8,8 +7,8 @@ import {
 import { format, parseISO } from "date-fns";
 import { id as idLocale } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { PencilIcon, Trash2Icon } from "lucide-react";
+import { isRoomCare, VisitPrescriptionRow, VisitRow } from "@/app/visits/schema";
 
 export type PrescriptionAction = "edit-rx" | "delete-rx";
 export type PrescriptionHandler = (

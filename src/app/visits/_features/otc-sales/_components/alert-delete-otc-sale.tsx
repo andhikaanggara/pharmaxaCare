@@ -15,9 +15,9 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { deleteOtcSale } from "../action";
-import type { OtcSaleRow } from "../schema";
+import type { OtcSaleRow } from "../../../schema";
 import { formatRupiah } from "@/utils/utils";
+import { deleteOtcSale } from "../action";
 
 type DeleteOtcSaleDialogProps = {
   sale: OtcSaleRow | null;

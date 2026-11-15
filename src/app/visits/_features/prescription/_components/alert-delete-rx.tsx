@@ -13,8 +13,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { deleteRxItem } from "../action";
-import type { VisitPrescriptionRow } from "../schema";
+import { VisitPrescriptionRow } from "@/app/visits/schema";
+import { deleteRxItem } from "../actioin";
 
 export function DeleteRxDialog({
   rx,

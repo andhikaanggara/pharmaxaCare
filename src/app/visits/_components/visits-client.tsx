@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Clipboard, PlusCircle, Search, ShoppingBag } from "lucide-react";
-import PatientVisitDialog from "./dialog-patient-visit";
+import PatientVisitDialog from "../_features/visits/_components/dialog-patient-visit";
 import { useMemo, useState } from "react";
 import type {
   DiagnosisOption,
@@ -23,20 +23,11 @@ import {
   VisitsTable,
   type VisitActionType,
 } from "./table-visits";
-import PatientRegistrationDialog from "./dialog-patient-registration";
-import TreatmentDialog from "./dialog-patient-treatment";
+import PatientRegistrationDialog from "../_features/patient/dialog-patient-registration";
 import { InpatientTable } from "./table-inpatient";
-import FollowUpTreatmentDialog from "./dialog-followup-treatment";
-import DeleteTreatmentGroupDialog, {
-  DeleteTreatmentTarget,
-} from "./dialog-delete-treatment-group";
-import DeleteVisitDialog from "./alert-delete-visit";
-import RxPaymentDialog from "./dialog-rx-payment";
-import { PrescriptionHandler } from "./popover-prescription-card";
-import { DeleteRxDialog } from "./alert-delete-rx";
+import FollowUpTreatmentDialog from "../_features/treatment/_components/dialog-followup-treatment";
 import { OtcSalesTable } from "./table-otc-sales";
-import OtcSaleDialog from "./dialog-otc-sale";
-import DeleteOtcSaleDialog from "./alert-delete-otc-sale";
+import DeleteOtcSaleDialog from "../_features/otc-sales/_components/alert-delete-otc-sale";
 import {
   filterOtcSales,
   filterVisits,
@@ -45,9 +36,18 @@ import {
   VisitFilterBar,
   VisitFilters,
 } from "./filters-visit";
-import SettlementDialog from "./settlement-dialog";
 import { parseISO } from "date-fns";
-import { DialogWaPaient } from "./dialog-wa-patient";
+import { DialogWaPaient } from "../_features/whatsapp/dialog-wa-patient";
+import SettlementDialog from "./settlement-dialog";
+import DeleteTreatmentGroupDialog, {
+  DeleteTreatmentTarget,
+} from "../_features/treatment/_components/dialog-delete-treatment-group";
+import { PrescriptionHandler } from "../_features/prescription/_components/popover-prescription-card";
+import TreatmentDialog from "../_features/treatment/_components/dialog-patient-treatment";
+import DeleteVisitDialog from "../_features/visits/_components/alert-delete-visit";
+import { DeleteRxDialog } from "../_features/prescription/_components/alert-delete-rx";
+import OtcSaleDialog from "../_features/otc-sales/_components/dialog-otc-sale";
+import RxPaymentDialog from "../_features/payment/_components/dialog-rx-payment";
 
 type VisitDialogState =
   | { type: "closed" }

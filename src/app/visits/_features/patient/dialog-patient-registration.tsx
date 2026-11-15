@@ -24,13 +24,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { savePatientRegistration } from "../action";
+import { savePatientRegistration } from "../../action";
 import {
   PatientRegistrationSchema,
   type PatientRegistrationType,
   type StaffOption,
   type VisitRow,
-} from "../schema";
+} from "../../schema";
 
 type PatientRegistrationDialogProps = {
   open: boolean;

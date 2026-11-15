@@ -31,17 +31,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { createOtcSale, updateOtcSale } from "../action";
-import {
-  OTC_METHODS,
-  OtcSaleFormSchema,
-  SHIFTS,
-  type OtcSaleFormType,
-  type OtcSalePayload,
-  type OtcSaleRow,
-  type StaffOption,
-} from "../schema";
+
 import { currentShift } from "@/lib/shift";
+import { OTC_METHODS, OtcSaleFormSchema, OtcSaleFormType, OtcSalePayload, OtcSaleRow, SHIFTS, StaffOption } from "@/app/visits/schema";
+import { createOtcSale, updateOtcSale } from "../action";
 
 type OtcSaleDialogProps = {
   open: boolean;
@@ -54,7 +47,9 @@ const getValues = (
   sale?: OtcSaleRow | null,
 ): DefaultValues<OtcSaleFormType> => ({
   date: sale ? parseISO(sale.sale_date) : currentShift().date,
-  shift: sale ? SHIFTS.find((s) => s === sale.sale_shift) : currentShift().shift,
+  shift: sale
+    ? SHIFTS.find((s) => s === sale.sale_shift)
+    : currentShift().shift,
   staff_id: sale?.staff_id ?? "",
   amount: sale?.amount,
   drugs: sale ? sale.drug_names.map((name) => ({ name })) : [{ name: "" }],

@@ -15,8 +15,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { VisitRow, VisitTreatmentRow } from "@/app/visits/schema";
 import { deleteTreatmentGroup } from "../action";
-import type { VisitRow, VisitTreatmentRow } from "../schema";
 
 export type DeleteTreatmentTarget = {
   visit: VisitRow;

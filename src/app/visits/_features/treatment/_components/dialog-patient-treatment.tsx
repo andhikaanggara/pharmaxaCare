@@ -34,21 +34,9 @@ import {
 // Sesuaikan lokasi kedua modul master ini dengan struktur foldermu
 import { DiagnosisForm } from "@/app/master-diagnoses/_components/diagnoses-form";
 import { TreatmentsForm } from "@/app/master-treatments/_components/treatments-form";
-import { saveVisitTreatments } from "../action";
-import {
-  CARE_OPTIONS,
-  ROOMS,
-  SHIFTS,
-  TreatmentFormSchema,
-  groupTreatments,
-  isRoomCare,
-  type DiagnosisOption,
-  type StaffOption,
-  type TreatmentFormType,
-  type TreatmentOption,
-  type VisitRow,
-} from "../schema";
 import { parseDay } from "@/lib/periods";
+import { CARE_OPTIONS, DiagnosisOption, groupTreatments, isRoomCare, ROOMS, SHIFTS, StaffOption, TreatmentFormSchema, TreatmentFormType, TreatmentOption, VisitRow } from "@/app/visits/schema";
+import { saveVisitTreatments } from "../action";
 
 type TreatmentDialogProps = {
   open: boolean;

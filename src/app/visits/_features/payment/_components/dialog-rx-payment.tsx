@@ -29,29 +29,29 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { saveRxPayment, updateRxItem } from "../action";
+import { CurrencyInput } from "@/components/input-currency";
+import { currentShift } from "@/lib/shift";
+import { formatRupiah } from "@/utils/utils";
 import {
   CARE_OPTIONS,
   CONDITIONS,
+  initialPayment,
+  isRoomCare,
+  needsPayment,
   PAYMENT_METHODS,
   ROOMS,
   RX_CHOICES,
   RX_TYPES,
   RxItemFormSchema,
   RxPaymentFormSchema,
+  RxPaymentFormType,
+  RxPaymentPayload,
   SHIFTS,
+  StaffOption,
   VisitPrescriptionRow,
-  initialPayment,
-  isRoomCare,
-  needsPayment,
-  type RxPaymentFormType,
-  type RxPaymentPayload,
-  type StaffOption,
-  type VisitRow,
-} from "../schema";
-import { CurrencyInput } from "@/components/input-currency";
-import { currentShift } from "@/lib/shift";
-import { formatRupiah } from "@/utils/utils";
+  VisitRow,
+} from "@/app/visits/schema";
+import { saveRxPayment, updateRxItem } from "../../prescription/actioin";
 
 type RxPaymentDialogProps = {
   open: boolean;

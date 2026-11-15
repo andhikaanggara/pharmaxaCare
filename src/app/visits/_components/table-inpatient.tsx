@@ -27,12 +27,12 @@ import {
 } from "@/components/ui/table";
 import type { VisitRow } from "../schema";
 import { TreatmentGroupHandler, type VisitActionType } from "./table-visits";
-import { PatientPopoverCard } from "./popover-patient-card";
-import { TreatmentPopoverCard } from "./popover-treatment-card";
+import { PatientPopoverCard } from "../_features/patient/popover-patient-card";
 import {
   PrescriptionHandler,
   PrescriptionPopoverCard,
-} from "./popover-prescription-card";
+} from "../_features/prescription/_components/popover-prescription-card";
+import { TreatmentPopoverCard } from "../_features/treatment/_components/popover-treatment-card";
 
 type InpatientTableProps = {
   visits: VisitRow[];
