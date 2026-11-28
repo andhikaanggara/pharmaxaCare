@@ -232,7 +232,7 @@ export default function AttendanceClient({
                     : "Periode";
 
                 await exportAttendance(
-                  initialAttendance, // Data ini sudah ter-filter otomatis dari Supabase!
+                  initialAttendance,
                   staffList,
                   rangeLabel,
                 );

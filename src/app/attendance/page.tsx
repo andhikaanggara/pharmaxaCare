@@ -107,7 +107,23 @@ export default async function AttendancePage({ searchParams }: Props) {
 
   const roles = (roleRes.data ?? []) as RoleSchema[];
   const staff = ((staffRes.data as any) ?? []) as StaffSchema[];
-  const rows = ((attendanceRes.data as any) ?? []) as AttendanceSchema[];
+  const rawRows = ((attendanceRes.data as any) ?? []) as AttendanceSchema[];
+
+  const shiftOrder: Record<string, number> = {
+    pagi: 1,
+    sore: 2,
+    malam: 3,
+  };
+
+  const rows = [...rawRows].sort((a, b) => {
+    const dateCompare = a.date.localeCompare(b.date);
+    if (dateCompare !== 0) return dateCompare;
+
+    const shiftA = shiftOrder[a.shift?.toLocaleLowerCase()] ?? 99;
+    const shiftB = shiftOrder[b.shift?.toLocaleLowerCase()] ?? 99;
+
+    return shiftB - shiftA;
+  });
 
   return (
     <AttendanceClient

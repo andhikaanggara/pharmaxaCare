@@ -1,5 +1,6 @@
 "use client";
 
+import { getMonthlyExportData } from "../export-data";
 import { useMemo, useState } from "react";
 import {
   BedDouble,
@@ -163,7 +164,24 @@ export default function DashboardSummary({
     ? periods
     : [{ value: periodStart, label: periodText }, ...periods];
 
-  const exportMonthly = () => console.log("export bulanan", periodText, rows);
+  const [exporting, setExporting] = useState(false);
+
+  const exportMonthly = async () => {
+    setExporting(true);
+    try {
+      const data = await getMonthlyExportData(periodStart);
+      const { exportMonthlyReport } = await import("./export-monthly");
+      const { warnings } = await exportMonthlyReport(data);
+      if (warnings.length)
+        toast.warning(warnings.join("\n"), { duration: 15000 });
+      else toast.success("Export selesai");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Gagal export");
+    } finally {
+      setExporting(false);
+    }
+  };
+
   const isOwner = true; // TODO: ambil dari peran user yang login
   const WA_ROLES: ReportRole[] = [
     "Pendaftaran",
@@ -354,9 +372,9 @@ export default function DashboardSummary({
                     ))}
                   </SelectContent>
                 </Select>
-                <Button onClick={exportMonthly}>
+                <Button onClick={exportMonthly} disabled={exporting}>
                   <Download className="size-4" />
-                  Export Bulanan
+                  {exporting ? "Memproses..." : "Export Bulanan"}
                 </Button>
               </>
             )}
