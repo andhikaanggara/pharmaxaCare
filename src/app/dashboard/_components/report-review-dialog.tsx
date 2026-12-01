@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MessageCircle, TriangleAlert } from "lucide-react";
+import { Check, Clipboard, MessageCircle, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -27,7 +27,7 @@ export function ReportReviewDialog({
   warnings: string[];
 }) {
   const [draft, setDraft] = useState(text);
-  
+
   useEffect(() => {
     if (open) setDraft(text);
   }, [open, text]);
@@ -35,6 +35,19 @@ export function ReportReviewDialog({
   const send = () => {
     window.open(`https://wa.me/?text=${encodeURIComponent(draft)}`, "_blank");
     onOpenChange(false);
+  };
+
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(draft);
+      setCopied(true);
+
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.log("gagal menyalin:", err);
+    }
   };
 
   return (
@@ -66,6 +79,24 @@ export function ReportReviewDialog({
           />
         </div>
         <DialogFooter>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleCopy}
+            disabled={copied}
+          >
+            {copied ? (
+              <span className="flex items-center gap-1.5">
+                <Check className="h-4 w-4" />
+                <span>Tersalin</span>
+              </span>
+            ) : (
+              <span className="flex items-center gap-2">
+                <Clipboard className="h-4 w-4" />
+                <span>Salin</span>
+              </span>
+            )}
+          </Button>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Batal
           </Button>

@@ -13,7 +13,6 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
-
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -79,15 +78,10 @@ import { reportSlots } from "@/lib/cash";
 import { getCashSummary, type CashSummary } from "@/app/dashboard/cash-data";
 import type {
   CashEntryRow,
-  CashFormType,
   StaffOption,
 } from "@/app/visits/schema";
 import { currentShift } from "@/lib/shift";
 import { formatRupiah } from "@/utils/utils";
-
-// state dan komponen filter yang sudah ada
-
-// ===== DATA DUMMY =====
 
 const ROLES = ["Dokter", "Perawat", "Farmasi/Kasir", "Pendaftaran"];
 
@@ -120,16 +114,21 @@ export default function DashboardSummary({
   const pathname = usePathname();
   const sp = useSearchParams();
   const [pending, startTransition] = useTransition();
+  const navigate = useRangeNavigation(range);
+
   const [role, setRole] = useState("all");
   const [cashOpen, setCashOpen] = useState(false);
-
-  const navigate = useRangeNavigation(range);
+  const [exporting, setExporting] = useState(false);
   const [filters, setFilters] = useState<VisitFilters>(() => ({
     ...getDefaultFilters(currentShift().shift),
     range: { from: parseISO(range.from), to: parseISO(range.to) },
   }));
 
-  const [cashKind, setCashKind] = useState<CashFormType["kind"]>("Setor");
+  const [review, setReview] = useState<{
+    role: ReportRole;
+    text: string;
+    warnings: string[];
+  } | null>(null);
 
   const ROLE_MATCH: Record<string, (p: StaffPerf) => boolean> = {
     Dokter: (p) => p.doctor > 0,
@@ -138,24 +137,10 @@ export default function DashboardSummary({
     Pendaftaran: (p) => p.registered > 0,
   };
 
-  const setParam = (key: string, value: string) => {
-    const q = new URLSearchParams(sp.toString());
-    q.set(key, value);
-    startTransition(() =>
-      router.replace(`${pathname}?${q}`, { scroll: false }),
-    );
-  };
-
-  // grafik mengikuti bulan dari hari yang dipilih di filter tanggal
   const selectedMonth = monthRange(
     filters.range?.from ? format(filters.range.from, "yyyy-MM-dd") : todayYmd(),
   ).key;
-  useEffect(() => {
-    if (selectedMonth !== monthly.month) setParam("month", selectedMonth);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedMonth, monthly.month]);
 
-  const charts = useMemo(() => buildMonthlyCharts(monthly), [monthly]);
   const rows = role === "all" ? staffPerf : staffPerf.filter(ROLE_MATCH[role]);
 
   const periods = periodOptions(todayYmd());
@@ -164,7 +149,28 @@ export default function DashboardSummary({
     ? periods
     : [{ value: periodStart, label: periodText }, ...periods];
 
-  const [exporting, setExporting] = useState(false);
+  const WA_ROLES: ReportRole[] = [
+    "Pendaftaran",
+    "Perawat",
+    "Farmasi",
+    "Keuangan",
+    "Makan",
+  ];
+
+  // Function
+  const setParam = (key: string, value: string) => {
+    const q = new URLSearchParams(sp.toString());
+    q.set(key, value);
+    startTransition(() =>
+      router.replace(`${pathname}?${q}`, { scroll: false }),
+    );
+  };
+
+  useEffect(() => {
+    if (selectedMonth !== monthly.month) setParam("month", selectedMonth);
+  }, [selectedMonth, monthly.month]);
+
+  const charts = useMemo(() => buildMonthlyCharts(monthly), [monthly]);
 
   const exportMonthly = async () => {
     setExporting(true);
@@ -182,28 +188,18 @@ export default function DashboardSummary({
     }
   };
 
-  const isOwner = true; // TODO: ambil dari peran user yang login
-  const WA_ROLES: ReportRole[] = [
-    "Pendaftaran",
-    "Perawat",
-    "Farmasi",
-    "Keuangan",
-    "Makan",
-  ];
-  const fv = useMemo(() => filterVisits(visits, filters), [visits, filters]);
-  const fs = useMemo(
+  const filteredVisit = useMemo(
+    () => filterVisits(visits, filters),
+    [visits, filters],
+  );
+  const filteredSales = useMemo(
     () => filterOtcSales(otcSales, filters),
     [otcSales, filters],
   );
   const k = useMemo(
-    () => buildKpis(fv, fs, inpatients.length),
-    [fv, fs, inpatients],
+    () => buildKpis(filteredVisit, filteredSales, inpatients.length),
+    [filteredVisit, filteredSales, inpatients],
   );
-  const [review, setReview] = useState<{
-    role: ReportRole;
-    text: string;
-    warnings: string[];
-  } | null>(null);
 
   const openReview = async (reportRole: ReportRole) => {
     try {
@@ -216,13 +212,13 @@ export default function DashboardSummary({
         role: reportRole,
         ...buildReport(
           reportRole,
-          fv,
-          fs,
+          filteredVisit,
+          filteredSales,
           filters,
           [...visits, ...inpatients],
           roster,
-          inpatients, // laporan Makan
-          cash, // laporan Keuangan
+          inpatients,
+          cash,
         ),
       });
     } catch (e) {
@@ -286,10 +282,12 @@ export default function DashboardSummary({
               navigate(f.range);
             }}
           />
+
           <Button variant="outline" onClick={() => setCashOpen(true)}>
             <Wallet className="size-4" />
             Catat Kas
           </Button>
+
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline">
@@ -328,7 +326,7 @@ export default function DashboardSummary({
         ))}
       </section>
 
-      {/* Grafik (placeholder; ganti dengan shadcn Chart) */}
+      {/* Grafik */}
       <DashboardCharts data={charts} />
 
       {/* Tabel performa staf + export bulanan */}
@@ -355,29 +353,27 @@ export default function DashboardSummary({
               </SelectContent>
             </Select>
 
-            {isOwner && (
-              <>
-                <Select
-                  value={periodStart}
-                  onValueChange={(v) => setParam("period", v)}
-                >
-                  <SelectTrigger className="w-56">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {periodList.map((p) => (
-                      <SelectItem key={p.value} value={p.value}>
-                        {p.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <Button onClick={exportMonthly} disabled={exporting}>
-                  <Download className="size-4" />
-                  {exporting ? "Memproses..." : "Export Bulanan"}
-                </Button>
-              </>
-            )}
+            <div>
+              <Select
+                value={periodStart}
+                onValueChange={(v) => setParam("period", v)}
+              >
+                <SelectTrigger className="w-56">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {periodList.map((p) => (
+                    <SelectItem key={p.value} value={p.value}>
+                      {p.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Button onClick={exportMonthly} disabled={exporting || pending}>
+                <Download className="size-4" />
+                {exporting ? "Memproses..." : "Export Bulanan"}
+              </Button>
+            </div>
           </div>
         </CardHeader>
         <CardContent>

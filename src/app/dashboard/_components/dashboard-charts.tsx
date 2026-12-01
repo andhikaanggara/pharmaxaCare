@@ -27,6 +27,7 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart";
 import type { buildMonthlyCharts } from "./dashboard-data";
+
 type Data = ReturnType<typeof buildMonthlyCharts>;
 
 const cfg = {
