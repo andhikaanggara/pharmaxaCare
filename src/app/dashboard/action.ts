@@ -15,12 +15,14 @@ const toRow = (v: CashPayload) => ({
   note: v.note || null,
   staff_id: v.staff_id,
 });
+
 const parse = (input: CashPayload) => {
   const p = CashPayloadSchema.safeParse(input);
   if (!p.success)
     throw new Error(p.error.issues[0]?.message ?? "Data tidak valid");
   return p.data;
 };
+
 const uuid = (id: string) => {
   if (!z.string().uuid().safeParse(id).success)
     throw new Error("ID tidak valid");

@@ -18,7 +18,6 @@ type Counts = Record<CountKey, number>;
 type RxKey = CountKey | "umumRacikan" | "gigiRacikan";
 type RxCounts = Record<RxKey, number>;
 
-// ===== ATURAN & KOLOM: ubah di sini =====
 const SHIFTS = ["Pagi", "Sore", "Malam"];
 
 const GROUP: Record<string, Group> = {
@@ -40,6 +39,7 @@ const dateCols: Col[] = [
   { header: "Tanggal", key: "date", width: 20 },
   { header: "Shift", key: "shift", width: 10 },
 ];
+
 const countCols = (label: string): Col[] => [
   { header: `${label} Umum Mandiri`, key: "umumMandiri", width: 18, sum: true },
   { header: `${label} Umum BPJS`, key: "umumBpjs", width: 16, sum: true },
@@ -107,7 +107,7 @@ function indexVisits(data: ExportData) {
       e.suket++;
       continue;
     }
-    if (isLongStay(v.care)) continue; // rawat inap & home visit tidak dihitung
+    if (isLongStay(v.care)) continue;
     const key = COUNT_KEY[v.department]?.[v.guarantor];
     if (key) e.counts[key]++;
     else skipped++;
@@ -115,7 +115,6 @@ function indexVisits(data: ExportData) {
   return { m, skipped };
 }
 
-// staffId diisi = hanya resep yang diproses staf itu; kosong = semua resep
 function indexRx(data: ExportData, staffId?: string) {
   const m = new Map<string, RxCounts>();
   for (const r of data.prescriptions) {
@@ -177,7 +176,6 @@ function buildRows(
       continue;
     }
 
-    // dokter & perawat: satu baris per tindakan; angka pasien hanya di baris pertama agar total tidak ganda
     const tx = data.treatments.filter(
       (t) =>
         slot(t.date, t.shift) === k &&
@@ -221,6 +219,7 @@ const BORDER = {
   bottom: { style: "thin" },
   right: { style: "thin" },
 } as const;
+
 const HEADER_ROW = 6;
 
 function writeSheet(
@@ -283,7 +282,6 @@ function writeSheet(
     });
   });
 
-  // baris total: rumus SUM per kolom angka (hasil sudah dihitung agar terbaca di aplikasi lain)
   const first = HEADER_ROW + 1;
   const last = HEADER_ROW + rows.length;
   const total = ws.addRow(
@@ -319,7 +317,6 @@ export async function exportMonthlyReport(data: ExportData) {
   const used = new Set<string>();
   let sheets = 0;
 
-  // nama sheet: tanpa karakter terlarang, maksimal 31 karakter, tidak boleh kembar
   const sheetName = (raw: string) => {
     const base =
       raw
@@ -336,7 +333,7 @@ export async function exportMonthlyReport(data: ExportData) {
   for (const staff of [...data.staff].sort((a, b) =>
     a.name.localeCompare(b.name),
   )) {
-    if (!data.attendances.some((a) => a.staff_id === staff.id)) continue; // tanpa absen: dilewati
+    if (!data.attendances.some((a) => a.staff_id === staff.id)) continue;
     const group = GROUP[staff.role];
     if (!group) {
       noGroup.push(staff.name);

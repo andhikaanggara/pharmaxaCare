@@ -38,7 +38,6 @@ const day = (s: string | null) => (s ?? "").slice(0, 10);
 export async function getMonthlyExportData(
   periodDay: string,
 ): Promise<ExportData> {
-  // TODO: tolak jika pengguna bukan owner (data gaji sensitif); pengecekan harus di sini, bukan hanya di tombol
   const supabase = await createClient();
   const p = payrollPeriod(periodDay);
 
