@@ -122,13 +122,14 @@ export async function getOtcSales(range: DateRangeYmd): Promise<OtcSaleRow[]> {
 
 export async function getPatients(): Promise<PatientOption[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("patients")
-    .select("id, name, gender, birth_date, address")
-    .order("name");
-
-  if (error) throw new Error(error.message);
-  return data ?? [];
+  return fetchAll<PatientOption>((a, b) =>
+    supabase
+      .from("patients")
+      .select("id, name, gender, birth_date, address")
+      .order("name")
+      .order("id")
+      .range(a, b),
+  );
 }
 
 export async function getStaff(): Promise<StaffOption[]> {
@@ -144,22 +145,24 @@ export async function getStaff(): Promise<StaffOption[]> {
 
 export async function getDiagnoses(): Promise<DiagnosisOption[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("diagnoses")
-    .select("id, code, name")
-    .order("code");
-
-  if (error) throw new Error(error.message);
-  return data ?? [];
+  return fetchAll<DiagnosisOption>((a, b) =>
+    supabase
+      .from("diagnoses")
+      .select("id, code, name")
+      .order("code")
+      .order("id")
+      .range(a, b),
+  );
 }
 
 export async function getTreatments(): Promise<TreatmentOption[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("treatments")
-    .select("id, name")
-    .order("name");
-
-  if (error) throw new Error(error.message);
-  return data ?? [];
+  return fetchAll<TreatmentOption>((a, b) =>
+    supabase
+      .from("treatments")
+      .select("id, name")
+      .order("name")
+      .order("id")
+      .range(a, b),
+  );
 }
